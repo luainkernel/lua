@@ -753,8 +753,17 @@
 */
 
 #ifdef _KERNEL
-#include <lunatik_conf.h>
+/* definitions shared by Lunatik and lunatic, the host's bytecode compiler */
+#define LUAI_UACNUMBER	LUA_INTEGER
+#define LUA_NUMBER	LUA_INTEGER
+#define LUA_NUMBER_FMT	LUA_INTEGER_FMT
+
+#define l_randomizePivot(L)	(~0)
 #endif /* _KERNEL */
+
+#ifdef _LUNATIK
+#include <lunatik_conf.h>
+#endif /* _LUNATIK */
 
 
 #endif
